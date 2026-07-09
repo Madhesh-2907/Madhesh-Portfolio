@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Admin</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080912;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #8b5cf6;
+      --accent-2: #f59e0b;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #1e1b4b 70%, #111827);
+      color: var(--text);
+    }
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: rgba(17,24,39,0.95);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+    .hero-card {
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hero-card h1 { margin: 0 0 6px; font-size: 1.8rem; }
+    .hero-card p { margin: 0; color: var(--muted); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: white;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .btn-secondary { background: var(--panel-2); }
+    .grid { display: grid; gap: 18px; }
+    .panel { padding: 20px; }
+    form { display: grid; gap: 16px; }
+    .field { display: grid; gap: 7px; }
+    label { font-weight: 600; color: #e2e8f0; }
+    input, textarea, select { width: 100%; border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 12px; padding: 10px 12px; }
+    textarea { min-height: 92px; resize: vertical; }
+    .hint { font-size: 0.88rem; color: var(--muted); }
+    .status { margin-top: 8px; color: #c4b5fd; min-height: 20px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .upload-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    
+    .item-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+      display: grid;
+      gap: 12px;
+    }
+    .item-card .remove-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #ef4444;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .item-card .remove-btn:hover {
+      background: #dc2626;
+    }
+    .add-btn {
+      margin-top: 10px;
+      margin-bottom: 20px;
+      align-self: start;
+    }
+    
+    @media (max-width: 760px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div>
+        <h1 style="margin:0;">Portfolio Admin</h1>
+        <p style="margin:4px 0 0; color:var(--muted);">Edit the portfolio content, photos, and links from one place.</p>
+      </div>
+      <div class="button-row">
+        <a class="btn btn-secondary" href="index.html" target="_blank" rel="noopener noreferrer">Open Portfolio</a>
+        <button class="btn btn-primary" type="submit" form="admin-form">Save Changes</button>
+      </div>
+    </div>
+
+    <div class="card hero-card">
+      <div>
+        <h1>Fast content manager</h1>
+        <p>All changes save instantly and update the live portfolio page.</p>
+      </div>
+      <div class="hint">Tip: You can upload an image to UploadThing and paste the returned URL into the image field.</div>
+    </div>
+
+    <form id="admin-form" class="grid">
+      <div class="card panel">
+        <h2 style="margin-top:0">Profile</h2>
+        <div class="two-col">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" />
+          </div>
+          <div class="field">
+            <label for="subtitle">Subtitle</label>
+            <input id="subtitle" name="subtitle" />
+          </div>
+          <div class="field">
+            <label for="role">Role (displayed under Name)</label>
+            <input id="role" name="role" />
+          </div>
+          <div class="field">
+            <label for="roles">Typewriter Carousel Roles (separate with commas)</label>
+            <input id="roles" name="roles" placeholder="Software Developer, Web Developer, Java Developer" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="about">About Summary</label>
+          <textarea id="about" name="about"></textarea>
+        </div>
+        <div class="field">
+          <label for="description">Main Description</label>
+          <textarea id="description" name="description"></textarea>
+        </div>
+        <div class="field">
+          <label for="image">Hero Image URL</label>
+          <input id="image" name="image" />
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h2 style="margin-top:0">Image Upload</h2>
+        <div class="field">
+          <label for="uploadthing-url">UploadThing URL</label>
+          <input id="uploadthing-url" name="uploadthing-url" value="https://upload.uploadthing.com" />
+        </div>
+        <div class="field">
+          <label for="uploadthing-token">UploadThing Token</label>
+          <input id="uploadthing-token" name="uploadthing-token" />
+        </div>
+        <div class="upload-box">
+          <input id="file-upload" type="file" accept="image/*" />
+          <button class="btn btn-primary" id="upload-btn" type="button">Upload Image</button>
+        </div>
+        <div class="hint">The uploader tries the UploadThing API directly. If it fails, paste the returned URL into the Hero Image URL field.</div>
+        <div class="status" id="upload-status"></div>
+      </div>
+
+      <div class="card panel">
+        <h2 style="margin-top:0">Education History</h2>
+        <div id="education-list"></div>
+        <button class="btn btn-secondary add-btn" type="button" id="add-education-btn">+ Add Education</button>
+      </div>
+
+      <div class="card panel">
+        <h2 style="margin-top:0">Skills & Progress</h2>
+        <div class="field" style="margin-bottom:12px">
+          <label for="skills-tags">Skills Tags for About Section (separate with commas)</label>
+          <textarea id="skills-tags" placeholder="HTML, CSS, JavaScript, Python, C, Git"></textarea>
+        </div>
+        <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;" />
+        <h3 style="margin-top:0">Technical Expertise categories</h3>
+        <div id="skills-list"></div>
+        <button class="btn btn-secondary add-btn" type="button" id="add-skill-category-btn">+ Add Skill Category</button>
+      </div>
+
+      <div class="card panel">
+        <h2 style="margin-top:0">Highlighted Work (Projects)</h2>
+        <div id="projects-list"></div>
+        <button class="btn btn-secondary add-btn" type="button" id="add-project-btn">+ Add Project</button>
+      </div>
+
+      <div class="card panel">
+        <h2 style="margin-top:0">Certifications & Courses</h2>
+        <div id="certificates-list"></div>
+        <button class="btn btn-secondary add-btn" type="button" id="add-certificate-btn">+ Add Certificate</button>
+      </div>
+
+      <div class="card panel">
+        <h2 style="margin-top:0">Honors & Activities (Achievements)</h2>
+        <div id="achievements-list"></div>
+        <button class="btn btn-secondary add-btn" type="button" id="add-achievement-btn">+ Add Achievement</button>
+      </div>
+
+      <div class="card panel">
+        <h2 style="margin-top:0">Contact & Social Links</h2>
+        <div class="two-col">
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" />
+          </div>
+          <div class="field">
+            <label for="location">Location</label>
+            <input id="location" />
+          </div>
+          <div class="field">
+            <label for="github">GitHub Link</label>
+            <input id="github" />
+          </div>
+          <div class="field">
+            <label for="github-username">GitHub Username (for automatic project fetch)</label>
+            <input id="github-username" placeholder="madheshkumar or username" />
+            <div class="hint">Paste your username and click Import to replace the projects list above.</div>
+            <div style="margin-top:8px;"><button id="import-github" class="btn btn-primary" type="button">Import from GitHub</button></div>
+          </div>
+          <div class="field">
+            <label for="linkedin">LinkedIn Link</label>
+            <input id="linkedin" />
+          </div>
+          <div class="field">
+            <label for="leetcode">LeetCode Link</label>
+            <input id="leetcode" />
+          </div>
+          <div class="field">
+            <label for="hackerrank">HackerRank Link</label>
+            <input id="hackerrank" />
+          </div>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button class="btn btn-primary" type="submit">Save Changes</button>
+        <button class="btn btn-secondary" type="button" id="export-btn">Export JSON Config</button>
+        <button class="btn btn-secondary" type="button" id="reset-btn">Reset to Defaults</button>
+      </div>
+      <div class="status" id="save-status"></div>
+    </form>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -5,46 +5,380 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
     <link rel="stylesheet" href="style.css">
-    <title>Portfolio | Madhesh Kumar </title>
+    <script defer src="script.js"></script>
+    <title>Portfolio | Madhesh Kumar</title>
 </head>
 <body>
-    <nav>
+    <div class="loading-screen" id="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <nav class="navbar">
         <div class="nav_content">
-        <div class="logo"><a href="#">Madhesh Kumar</a></div>
-        <label for="check" class="checkbox">
-            <i class="ri-menu-line"></i>
-        </label>
-        <input type="checkbox" name="check" id="check" >
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Resume</a></li>
-            <li><a href="#">Portfolio</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
+            <div class="logo"><a href="#home">Madhesh Kumar</a></div>
+            <label for="check" class="checkbox">
+                <i class="ri-menu-line"></i>
+            </label>
+            <input type="checkbox" name="check" id="check">
+            <ul class="nav_links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#projects">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="admin.html" target="_blank" rel="noopener noreferrer">Admin</a></li>
+            </ul>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="ri-moon-line"></i>
+            </button>
         </div>
     </nav>
-    <section class="section">
-        <div class="section_container">
-            <div class="content">
-                <p class="subtitle">HELLO</p>
-                <h1 class="title">
-                    I'm <span>Madhesh Kumar <br>a</span> Web Developer
-                </h1>
-                <p class="description">
-                    I'm a motivated Computer Science student at Bannari Amman Institute of Technology, 
-                    actively building my skills in programming, web technologies, and problem-solving. 
-                    My goal is to become a skilled Software and Web Developer, creating meaningful real-world solutions through code. 
-                    I believe in continuous learning and am passionate about turning ideas into functional applications.
-                </p>
-                <div class="action_btns">
-                    <button class="hire_me">Hire Me</button>
-                    <button class="portfolio">Portfolio</button>
+
+    <main>
+        <section id="home" class="section home_section">
+            <div class="section_container home_grid">
+                <div class="content home_content" data-reveal>
+                    <p class="subtitle" id="home-subtitle">HELLO, I AM</p>
+                    <h1 class="title" id="home-title">Madhesh Kumar C</h1>
+                    <p class="role_text" id="home-role">A <span class="typing-text"></span></p>
+                    <p class="description" id="home-description">
+                        Motivated Computer Science student building modern software and web experiences. I focus on clean code, responsive design, and real-world solutions for campus and internship-ready projects.
+                    </p>
+                    <div class="home_actions">
+                        <a href="assets/resume.pdf" class="btn btn_primary" download id="resume-download">Download Resume</a>
+                        <a href="#projects" class="btn btn_outline">View Projects</a>
+                        <a href="#contact" class="btn btn_secondary">Contact Me</a>
+                    </div>
+                </div>
+                <div class="home_image" data-reveal>
+                    <div class="image_card glass_card">
+                        <div class="image_decor"></div>
+                        <img src="images/profile.jpg" alt="Madhesh Kumar" loading="lazy" id="hero-image">
+                    </div>
                 </div>
             </div>
-            <div class="image"> <img src="images/profile.jpg" alt="profile"></div>
-           
-        </div>
-    </section>
+        </section>
+
+        <section id="about" class="section about_section">
+            <div class="section_header" data-reveal>
+                <span class="section_tag">About Me</span>
+                <h2>Professional Summary</h2>
+            </div>
+            <div class="about_grid">
+                <div class="about_card glass_card" data-reveal>
+                    <h3>Career Objective</h3>
+                    <p id="about-summary">
+                        Motivated Computer Science student aspiring to become a Software and Web Developer. Actively building skills in programming, web technologies, and problem-solving to develop real-world software solutions.
+                    </p>
+                    <div class="about_stats" id="about-stats">
+                        <div>
+                            <span>2024 - 2028</span>
+                            <p>B.E. Computer Science & Engineering</p>
+                            <p>Bannari Amman Institute of Technology, Sathyamangalam</p>
+                        </div>
+                        <div>
+                            <span>87%</span>
+                            <p>HSC, B.M.C. Matriculation Higher Secondary School</p>
+                        </div>
+                        <div>
+                            <span>89.4%</span>
+                            <p>SSLC, B.M.C. Matriculation Higher Secondary School</p>
+                        </div>
+                    </div>
+                    <a href="#resume" class="btn btn_outline">Know More About Me</a>
+                </div>
+                <div class="about_details" data-reveal>
+                    <div class="info_group">
+                        <h3>Education</h3>
+                        <ul id="about-education-list">
+                            <li><strong>B.E. Computer Science and Engineering</strong> — Bannari Amman Institute of Technology (BIT Sathy), Sathyamangalam, Tamil Nadu | CGPA 7.61</li>
+                            <li><strong>HSC</strong> — B.M.C. Matriculation Higher Secondary School | Percentage: 87%</li>
+                            <li><strong>SSLC</strong> — B.M.C. Matriculation Higher Secondary School | Percentage: 89.4%</li>
+                        </ul>
+                    </div>
+                    <div class="info_group">
+                        <h3>Technical Skills</h3>
+                        <ul class="skill_tags" id="about-skill-tags">
+                            <li>C</li>
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>VS Code</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section skills_section">
+            <div class="section_header" data-reveal>
+                <span class="section_tag">Skills</span>
+                <h2>Technical Expertise</h2>
+            </div>
+            <div class="skills_grid" id="skills-grid">
+                <article class="skill_card glass_card" data-reveal>
+                    <h3>Frontend Development</h3>
+                    <p>Building responsive UI with clean structure and visual polish.</p>
+                    <div class="skill_bar">
+                        <span>HTML</span>
+                        <div class="progress"><span data-progress="95"></span></div>
+                    </div>
+                    <div class="skill_bar">
+                        <span>CSS</span>
+                        <div class="progress"><span data-progress="90"></span></div>
+                    </div>
+                    <div class="skill_bar">
+                        <span>JavaScript</span>
+                        <div class="progress"><span data-progress="85"></span></div>
+                    </div>
+                </article>
+                <article class="skill_card glass_card" data-reveal>
+                    <h3>Programming</h3>
+                    <p>Problem solving and algorithms using modern coding practices.</p>
+                    <div class="skill_bar">
+                        <span>C</span>
+                        <div class="progress"><span data-progress="88"></span></div>
+                    </div>
+                    <div class="skill_bar">
+                        <span>Python</span>
+                        <div class="progress"><span data-progress="80"></span></div>
+                    </div>
+                    <div class="skill_bar">
+                        <span>Java</span>
+                        <div class="progress"><span data-progress="78"></span></div>
+                    </div>
+                </article>
+                <article class="skill_card glass_card" data-reveal>
+                    <h3>Tools & Platforms</h3>
+                    <p>Version control, editor workflows, and collaboration tools.</p>
+                    <div class="skill_bar">
+                        <span>Git</span>
+                        <div class="progress"><span data-progress="92"></span></div>
+                    </div>
+                    <div class="skill_bar">
+                        <span>GitHub</span>
+                        <div class="progress"><span data-progress="88"></span></div>
+                    </div>
+                    <div class="skill_bar">
+                        <span>VS Code</span>
+                        <div class="progress"><span data-progress="90"></span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="projects" class="section projects_section">
+            <div class="section_header" data-reveal>
+                <span class="section_tag">Projects</span>
+                <h2>Highlighted Work</h2>
+            </div>
+            <div class="projects_grid" id="projects-grid">
+                <article class="project_card glass_card" data-reveal>
+                    <div class="project_image project_image--booksky">
+                        <span>BookSky</span>
+                    </div>
+                    <div class="project_info">
+                        <h3>BookSky — Interactive Book Library Web App</h3>
+                        <p>Built a dynamic book library interface to add, delete and manage books in real time using DOM manipulation and modal forms.</p>
+                        <p class="project_tags">HTML, CSS, JavaScript</p>
+                        <div class="project_actions">
+                            <a href="#" class="btn btn_outline">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project_card glass_card" data-reveal>
+                    <div class="project_image project_image--portfolio">
+                        <span>Portfolio</span>
+                    </div>
+                    <div class="project_info">
+                        <h3>Personal Portfolio Website</h3>
+                        <p>Designed and developed a responsive portfolio website using HTML, CSS, and JavaScript with polished UI and interaction effects.</p>
+                        <p class="project_tags">HTML, CSS, JavaScript</p>
+                        <div class="project_actions">
+                            <a href="#" class="btn btn_outline">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project_card glass_card" data-reveal>
+                    <div class="project_image project_image--tracker">
+                        <span>Task Tracker</span>
+                    </div>
+                    <div class="project_info">
+                        <h3>Task Tracker Web Application</h3>
+                        <p>Built a task management interface with dynamic actions and interactive controls for adding and completing tasks.</p>
+                        <p class="project_tags">HTML, CSS, JavaScript</p>
+                        <div class="project_actions">
+                            <a href="#" class="btn btn_outline">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project_card glass_card" data-reveal>
+                    <div class="project_image project_image--hackathon">
+                        <span>Hackathon</span>
+                    </div>
+                    <div class="project_info">
+                        <h3>Smart India Hackathon Prototype</h3>
+                        <p>Contributed to solution design and idea development for a Smart India Hackathon prototype with focus on usability and innovation.</p>
+                        <p class="project_tags">Design, Collaboration, Web Prototype</p>
+                        <div class="project_actions">
+                            <a href="#" class="btn btn_outline">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="certifications" class="section certifications_section">
+            <div class="section_header" data-reveal>
+                <span class="section_tag">Certificates</span>
+                <h2>Certifications & Courses</h2>
+            </div>
+            <div class="certifications_grid" id="certifications-grid">
+                <article class="cert_card glass_card" data-reveal>
+                    <h3>C Programming</h3>
+                    <p>Offline course focused on foundational programming concepts and C language fundamentals.</p>
+                </article>
+                <article class="cert_card glass_card" data-reveal>
+                    <h3>Python Basics</h3>
+                    <p>Offline course on Python syntax, data structures, and scripting for real-world tasks.</p>
+                </article>
+                <article class="cert_card glass_card" data-reveal>
+                    <h3>Java Fundamentals</h3>
+                    <p>Offline training on object-oriented programming and Java application development.</p>
+                </article>
+                <article class="cert_card glass_card" data-reveal>
+                    <h3>Typewriting</h3>
+                    <p>Certified at Junior & Senior Level for typing speed and accuracy.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="achievements" class="section achievements_section">
+            <div class="section_header" data-reveal>
+                <span class="section_tag">Achievements</span>
+                <h2>Honors & Activities</h2>
+            </div>
+            <div class="achievements_grid" id="achievements-grid">
+                <div class="achievement_card glass_card" data-reveal>
+                    <i class="ri-award-line"></i>
+                    <h3>Smart India Hackathon</h3>
+                    <p>Participant in a national-level innovation challenge focused on problem-solving and prototype development.</p>
+                </div>
+                <div class="achievement_card glass_card" data-reveal>
+                    <i class="ri-rocket-line"></i>
+                    <h3>K-Hacks</h3>
+                    <p>Participated in a hackathon event to collaborate, prototype, and present technical ideas.</p>
+                </div>
+                <div class="achievement_card glass_card" data-reveal>
+                    <i class="ri-star-line"></i>
+                    <h3>Coding Achievements</h3>
+                    <p>Dedicated to continuous improvement through problem solving, competitive practice, and project development.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="profiles" class="section profiles_section">
+            <div class="section_header" data-reveal>
+                <span class="section_tag">Coding Profiles</span>
+                <h2>Connect with Me</h2>
+            </div>
+            <div class="profiles_grid" id="profiles-grid">
+                <a href="#" class="profile_card glass_card" data-reveal>
+                    <i class="ri-github-fill"></i>
+                    <h3>GitHub</h3>
+                    <p>github.com/madheshkumar</p>
+                </a>
+                <a href="#" class="profile_card glass_card" data-reveal>
+                    <i class="ri-linkedin-box-fill"></i>
+                    <h3>LinkedIn</h3>
+                    <p>linkedin.com/in/madheshkumar</p>
+                </a>
+                <a href="#" class="profile_card glass_card" data-reveal>
+                    <i class="ri-code-s-slash-line"></i>
+                    <h3>LeetCode</h3>
+                    <p>leetcode.com/madheshkumar</p>
+                </a>
+                <a href="#" class="profile_card glass_card" data-reveal>
+                    <i class="ri-shield-star-line"></i>
+                    <h3>HackerRank</h3>
+                    <p>hackerrank.com/madheshkumar</p>
+                </a>
+            </div>
+        </section>
+
+        <section id="resume" class="section resume_section">
+            <div class="section_header" data-reveal>
+                <span class="section_tag">Resume</span>
+                <h2>Download My Resume</h2>
+            </div>
+            <div class="resume_card glass_card" data-reveal>
+                <div>
+                    <p>Experience-ready portfolio tailored for software development internships and campus placements.</p>
+                </div>
+                <a href="assets/resume.pdf" class="btn btn_primary" download>Download Resume</a>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact_section">
+            <div class="section_header" data-reveal>
+                <span class="section_tag">Contact</span>
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="contact_grid">
+                <div class="contact_cards" data-reveal>
+                    <div class="contact_card glass_card">
+                        <i class="ri-phone-line"></i>
+                        <h3>Phone</h3>
+                        <p id="contact-phone-text">+91 6381881644</p>
+                    </div>
+                    <div class="contact_card glass_card">
+                        <i class="ri-mail-line"></i>
+                        <h3>Email</h3>
+                        <p id="contact-email-text">c.madheshkumar2006@gmail.com</p>
+                    </div>
+                    <div class="contact_card glass_card">
+                        <i class="ri-map-pin-line"></i>
+                        <h3>Location</h3>
+                        <p id="contact-location-text">Sathyamangalam, Tamil Nadu</p>
+                    </div>
+                </div>
+                <form id="contact-form" class="contact_form glass_card" data-reveal>
+                    <div class="form_group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                        <small class="error_message"></small>
+                    </div>
+                    <div class="form_group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        <small class="error_message"></small>
+                    </div>
+                    <div class="form_group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
+                        <small class="error_message"></small>
+                    </div>
+                    <button type="submit" class="btn btn_primary">Send Message</button>
+                    <p class="form_success" id="form-success"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <button class="scroll_top" id="scroll-top" aria-label="Scroll to top">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <footer class="footer">
+        <p>© 2026 Madhesh Kumar C. Built with HTML, CSS, and JavaScript.</p>
+    </footer>
 </body>
 </html>

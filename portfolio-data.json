@@ -1,0 +1,78 @@
+{
+  "profile": {
+    "name": "Madhesh Kumar C",
+    "subtitle": "HELLO, I AM",
+    "role": "Software Developer",
+    "about": "Motivated Computer Science student building modern software and web experiences.",
+    "description": "Motivated Computer Science student building modern software and web experiences. I focus on clean code, responsive design, and real-world solutions for campus and internship-ready projects.",
+    "image": "images/profile.jpg",
+    "resume": "assets/resume.pdf",
+    "roles": ["Software Developer", "Web Developer", "Java Developer"]
+  },
+  "education": [
+    { "period": "2024 - 2028", "title": "B.E. Computer Science and Engineering", "institution": "Bannari Amman Institute of Technology, Sathyamangalam" },
+    { "period": "87%", "title": "HSC", "institution": "B.M.C. Matriculation Higher Secondary School" },
+    { "period": "89.4%", "title": "SSLC", "institution": "B.M.C. Matriculation Higher Secondary School" }
+  ],
+  "skills": [
+    {
+      "category": "Frontend Development",
+      "description": "Building responsive UI with clean structure and visual polish.",
+      "items": [
+        { "name": "HTML", "progress": 95 },
+        { "name": "CSS", "progress": 90 },
+        { "name": "JavaScript", "progress": 85 }
+      ]
+    },
+    {
+      "category": "Programming",
+      "description": "Problem solving and algorithms using modern coding practices.",
+      "items": [
+        { "name": "C", "progress": 88 },
+        { "name": "Python", "progress": 80 },
+        { "name": "Java", "progress": 78 }
+      ]
+    },
+    {
+      "category": "Tools & Platforms",
+      "description": "Version control, editor workflows, and collaboration tools.",
+      "items": [
+        { "name": "Git", "progress": 92 },
+        { "name": "GitHub", "progress": 88 },
+        { "name": "VS Code", "progress": 90 }
+      ]
+    }
+  ],
+  "projects": [
+    { "name": "ToDo-App", "description": "A dynamic todo planner application with status tracking.", "tech": "CSS, HTML, JavaScript", "demo": "", "github": "https://github.com/Madhesh-2907/ToDo-App" },
+    { "name": "bookshy", "description": "Digital book logging web utility built using vanilla stack.", "tech": "HTML, CSS, JavaScript", "demo": "", "github": "https://github.com/Madhesh-2907/bookshy" },
+    { "name": "AI-Insurance-App", "description": "AI-driven parametric claim simulation demo for gig workers.", "tech": "React, TailwindCSS, Charts", "demo": "", "github": "https://github.com/Madhesh-2907/AI-Insurance-App" },
+    { "name": "InsurNova", "description": "A premium fintech insurance dashboard prototype.", "tech": "JavaScript, TailWindCSS, React", "demo": "https://insur-nova.vercel.app", "github": "https://github.com/Madhesh-2907/InsurNova" },
+    { "name": "Expense-Tracker", "description": "Local storage based expense management tool.", "tech": "HTML, CSS, JavaScript", "demo": "", "github": "https://github.com/Madhesh-2907/Expense-Tracker" },
+    { "name": "Madhesh-Portfolio", "description": "Clean developer portfolio built with semantic web layouts.", "tech": "HTML, CSS, JS", "demo": "", "github": "https://github.com/Madhesh-2907/Madhesh-Portfolio" },
+    { "name": "Chat-UI.", "description": "A beautiful glassmorphic messaging interface.", "tech": "HTML, CSS, Vanilla JS", "demo": "", "github": "https://github.com/Madhesh-2907/Chat-UI." },
+    { "name": "SaaS-Homepage", "description": "Optimized startup page layout with smooth responsive grids.", "tech": "HTML, CSS, Flexbox", "demo": "", "github": "https://github.com/Madhesh-2907/SaaS-Homepage" },
+    { "name": "music-player-html-css", "description": "Mini music audio controller application.", "tech": "HTML, CSS, Audio API", "demo": "", "github": "https://github.com/Madhesh-2907/music-player-html-css" },
+    { "name": "Portfolio-html-css", "description": "Legacy portfolio draft containing clean semantic blocks.", "tech": "HTML, CSS", "demo": "", "github": "https://github.com/Madhesh-2907/Portfolio-html-css" }
+  ],
+  "certificates": [
+    { "title": "C Programming", "description": "Offline course focused on foundational programming concepts and C language fundamentals." },
+    { "title": "Python Basics", "description": "Offline course on Python syntax, data structures, and scripting for real-world tasks." },
+    { "title": "Java Fundamentals", "description": "Offline training on object-oriented programming and Java application development." },
+    { "title": "Typewriting", "description": "Certified at Junior & Senior Level for typing speed and accuracy." }
+  ],
+  "achievements": [
+    { "title": "Smart India Hackathon", "description": "Participant in a national-level innovation challenge focused on problem-solving and prototype development." },
+    { "title": "K-Hacks", "description": "Participated in a hackathon event to collaborate, prototype, and present technical ideas." },
+    { "title": "Coding Achievements", "description": "Dedicated to continuous improvement through problem solving, competitive practice, and project development." }
+  ],
+  "contact": {
+    "phone": "+91 6381881644",
+    "email": "c.madheshkumar2006@gmail.com",
+    "location": "Sathyamangalam, Tamil Nadu",
+    "github": "https://github.com/Madhesh-2907",
+    "linkedin": "https://linkedin.com/in/madheshkumar",
+    "leetcode": "https://leetcode.com/madheshkumar",
+    "hackerrank": "https://hackerrank.com/madheshkumar"
+  }
+}
